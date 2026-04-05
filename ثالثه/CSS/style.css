@@ -1,0 +1,177 @@
+/* ===== عام ===== */
+:root{
+  --main:#6b0d0d;
+  --footer-height:120px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+html,body{height:100%;background:#f5f5f5;text-align:center;direction:rtl;}
+.wrapper{min-height:100%;display:flex;flex-direction:column;}
+
+/* ===== الهيدر ===== */
+header,.page-header,.top-header{
+  display:flex;justify-content:center;align-items:center;gap:15px;margin-top:20px;
+}
+.logo{width:70px;height:70px;border-radius:50%;object-fit:cover;}
+
+/* ===== شريط التنقل ===== */
+nav,.navigation-bar{
+  background:var(--main);width:100%;padding:15px;margin-top:10px;
+}
+nav ul,.navigation-bar ul{
+  list-style:none;display:flex;justify-content:center;gap:25px;flex-wrap:wrap;
+}
+nav a,.navigation-bar a{
+  color:#fff;text-decoration:none;font-weight:bold;font-size:16px;
+}
+nav a.active,.navigation-bar a.active{
+  text-decoration:underline;
+}
+
+/* ===== العناوين ===== */
+.title,h1,h2{color:var(--main);margin-top:30px;}
+
+/* ===== الكروت (الخدمات، الأنشطة، الغرف، البيطرية) ===== */
+.services,.activities,.service-cards,.rooms,.vet-services{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-top:30px;padding:0 20px;
+}
+.service,.activity,.card,.room,.vet{
+  background:#fff;width:250px;padding:20px;border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,.1);transition:.3s;text-align:center;
+}
+.service:hover,.activity:hover,.vet:hover{transform:translateY(-8px);}
+.service img,.activity img,.card img,.room img,.vet img{
+  width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;
+}
+
+/* ===== تصغير صور الخدمات البيطرية فقط ===== */
+.vet img {
+  width:120px;   
+  height:80px;   
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+/* ===== أزرار ===== */
+button,.book-btn,.submit-btn{
+  background:var(--main);color:#fff;border:none;padding:10px 20px;
+  border-radius:6px;cursor:pointer;transition:.3s;
+}
+button:hover,.book-btn:hover,.submit-btn:hover{
+  opacity:0.9;
+}
+
+/* ===== الفورم ===== */
+.container,.contact-section{
+  width:80%;max-width:500px;margin:120px auto 40px;
+  background:#fff;padding:30px;border-radius:10px;text-align:right;
+}
+input,textarea{
+  width:100%;padding:10px;margin-top:8px;border-radius:50px;border:1px solid #ccc;
+}
+
+/* ===== فيديو ===== */
+.video-container{
+  max-width:500px;height:250px;margin:20px auto;overflow:hidden;border-radius:10px;
+}
+.video-container video{width:100%;height:100%;object-fit:cover;}
+
+/* ===== أدوات الوصول ===== */
+.accessibility{
+  position:fixed;right:15px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:10px;z-index:1000;
+}
+.accessibility button{
+  width:45px;height:45px;border-radius:50%;background:var(--main);color:#fff;font-size:18px;
+}
+
+/* ===== الفوتر ===== */
+footer,.main-footer{
+  background:var(--main);color:#fff;padding:20px;text-align:center;margin-top:auto;
+}
+.social,.social-icons{
+  display:flex;justify-content:center;gap:15px;margin-top:10px;
+}
+.social img,.social-icons img{
+  width:40px;height:40px;border-radius:50%;object-fit:cover;
+  transition:.3s;
+}
+.social img:hover,.social-icons img:hover{
+  transform:scale(1.1);
+}
+
+/* ===== صفحات محددة ===== */
+.contact-page button{background:#3b8ec2;}
+.services-page .service{width:250px;}
+.activities-page .activity{width:250px;}
+.rooms-page .room{width:250px;}
+.vet-services .vet{width:250px;}
+
+/* ===== نصوص كبيرة/صغيرة ===== */
+body.big-text{font-size:18px;}
+body.small-text{font-size:14px;}
+
+/* ===== موبايل ===== */
+@media(max-width:768px){
+  nav ul{flex-direction:column;}
+  .service,.activity,.card,.room,.vet{width:90%;}
+  .accessibility{right:5px;}
+  .social img,.social-icons img{width:35px;height:35px;}
+}
+
+/* ===== 🔔 رسالة ترحيبية ===== */
+.welcome-popup{
+  position:fixed;
+  top:-100px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--main);
+  color:#fff;
+  padding:15px 30px;
+  border-radius:0 0 15px 15px;
+  font-size:16px;
+  box-shadow:0 4px 15px rgba(0,0,0,.2);
+  z-index:9999;
+  transition:0.5s;
+}
+.welcome-popup.show{ top:0; }
+
+/* ===== الحزم المتقدمة أفقي ===== */
+.service-cards {
+  display: flex;
+  flex-wrap: wrap; /* يلتف إذا الشاشة صغيرة */
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+}
+
+.service-card {
+  width: 250px; /* نفس عرض الكرت */
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.1);
+  transition: transform .3s;
+  text-align: center;
+}
+
+.service-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ===== موبايل ===== */
+@media(max-width:768px){
+  .service-cards {
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+  }
+}

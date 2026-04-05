@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخدمات البيطرية - Loving Homes</title>
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- الهيدر -->
+  <header class="main-header">
+    <a href="index.html">
+      <img src="صور/logo.jpg" class="logo" alt="Logo">
+    </a>
+    <h1>Loving Homes</h1>
+  </header>
+
+  <!-- شريط التنقل -->
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="rooms.html">الغرف</a></li>
+      <li><a href="grooming.html">صالة الحلاقة</a></li>
+      <li><a href="vet.html">الخدمات البيطرية</a></li>
+      <li><a href="activities.html">المراعي والأنشطة</a></li>
+      <li><a href="advanced.html">الخدمات المتقدمة</a></li>
+      <li><a href="custom.html">الحزم المخصصة</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+  <!-- أزرار الوصول -->
+  <div class="accessibility">
+    <button onclick="increaseText()">A+</button>
+    <button onclick="decreaseText()">A-</button>
+    <button onclick="readText()">🔊 قراءة النص</button>
+    <button onclick="stopText()">⏹️ إيقاف النص</button>
+  </div>
+
+  <!-- العنوان -->
+  <h2 class="title">الخدمات البيطرية</h2>
+
+  <!-- الخدمات البيطرية -->
+  <section class="vet-services">
+    <div class="vet">
+      <img src="صور/تطعيمات.jpg" alt="تطعيمات">
+      <h3>التطعيمات</h3>
+      <p>تطعيم رباعي وتطعيم السعار للحماية من الفيروسات.</p>
+      <p>متابعة سجل التطعيمات لكل كلب للتأكد من تحديث جميع التطعيمات وفق الجدول الصحي الموصى به.</p>
+      <p>إشراف من أطباء بيطريين مختصين لضمان إعطاء التطعيمات بطريقة آمنة وصحية.</p>
+    </div>
+
+    <div class="vet">
+      <img src="صور/فحص الدوري.png" alt="فحص دوري">
+      <h3>الفحص الدوري</h3>
+      <p>فحص القلب والرئتين والمفاصل.</p>
+      <p>قياس العلامات الحيوية مثل درجة الحرارة، النبض، والتنفس لمتابعة حالة الكلب الصحية.</p>
+      <p>مراقبة الوزن والحالة البدنية للتأكد من تناسب النظام الغذائي مع احتياجات الكلب.</p>
+    </div>
+
+    <div class="vet">
+      <img src="صور/مكافحة الطفيليات.jpg" alt="مكافحة الطفيليات">
+      <h3>مكافحة الطفيليات</h3>
+      <p>علاج ووقاية من البراغيث والديدان.</p>
+      <p>تطبيق علاجات وقائية مخصصة لكل نوع كلب حسب الحجم والعمر وحساسية الجلد.</p>
+      <p>فحص دوري للتأكد من عدم وجود براغيث، قراد أو علامات طفيليات.</p>
+    </div>
+
+    <div class="vet">
+      <img src="صور/قص الأظافر.jpg" alt="قص الأظافر">
+      <h3>قص الأظافر</h3>
+      <p>مميزات خدمة قص الأظافر.</p>
+      <p>استخدام أدوات متخصصة لتسهيل العملية وتقليل التوتر.</p>
+      <p>تجنب مشاكل المفاصل أو المشي الناتجة عن أظافر طويلة أو غير منتظمة.</p>
+    </div>
+
+    <div class="vet">
+      <img src="صور/تنظيف الاذن.jpg" alt="تنظيف الأذن">
+      <h3>تنظيف الأذن</h3>
+      <p>مميزات خدمة تنظيف الأذن.</p>
+      <p>إزالة الشوائب والشمع المتراكم بطريقة آمنة لتجنب أي خدش أو جرح.</p>
+      <p>الوقاية من الالتهابات مثل التهاب الأذن البكتيري أو الفطري.</p>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <p>تابعنا على:</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank"><img src="صور/فيس.png" alt="Facebook"></a>
+      <a href="https://wa.me/رقمك" target="_blank"><img src="صور/واتس.png" alt="WhatsApp"></a>
+      <a href="https://t.me/اسم_القناة" target="_blank"><img src="صور/تلقرامم.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com" target="_blank"><img src="صور/انستا.png" alt="Instagram"></a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- سكربت أزرار الوصول واللغة -->
+<script>
+let arabic = true;
+let speech;
+
+function increaseText() {
+  document.body.classList.remove('small-text');
+  document.body.classList.add('big-text');
+}
+
+function decreaseText() {
+  document.body.classList.remove('big-text');
+  document.body.classList.add('small-text');
+}
+
+function readText(){
+  stopText(); // إيقاف أي قراءة جارية
+  let text = document.body.innerText;
+  speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "ar-SA";
+  window.speechSynthesis.speak(speech);
+}
+
+function stopText(){
+  if(speech){
+    window.speechSynthesis.cancel();
+  }
+}
+</script>
+
+</body>
+</html>

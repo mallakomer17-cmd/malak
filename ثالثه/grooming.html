@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>صالة الحلاقة - Loving Homes</title>
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="صور/logo.jpg" alt="Loving Homes Logo" class="logo">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+
+<!-- أزرار الوصول -->
+<div class="accessibility">
+  <button onclick="readText()">🔊 قراءة</button>
+  <button onclick="stopRead()">⏹ إيقاف</button>
+  <button onclick="increaseText()">A+</button>
+  <button onclick="decreaseText()">A-</button>
+</div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="rooms.html">الغرف</a></li>
+      <li><a href="grooming.html">صالة الحلاقة</a></li>
+      <li><a href="vet.html">الخدمات البيطرية</a></li>
+      <li><a href="activities.html">المراعي والأنشطة</a></li>
+      <li><a href="advanced.html">الخدمات المتقدمة</a></li>
+      <li><a href="custom.html">الحزم المخصصة</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+<h2 class="title">صالة الحلاقة</h2>
+
+<section class="services">
+
+<div class="service">
+<img src="صور/حلاقه.jpg" alt="حلاقة">
+<p class="service-desc">حلاقة احترافية للكلاب</p>
+<p class="service-desc">تصفيف الشعر واللمسات الجمالية: لتقديم مظهر أنيق ومرتب للكلب.</p>
+<p class="service-desc">بيئة هادئة ومريحة: لتقليل التوتر والخوف أثناء الحلاقة.</p>
+
+</div>
+
+<div class="service">
+<img src="صور/تنظيف شامل.jpg" alt="تنظيف">
+<p class="service-desc">تنظيف شامل</p>
+<p class="service-desc">تنظيف فرو الكلب بالكامل لإزالة الأوساخ، الغبار، والروائح غير المرغوبة. </p>
+<p class="service-desc"> ترطيب الشعر والفرو ليصبح ناعمًا ولامعًا بعد الغسيل.</p>
+
+</div>
+
+<div class="service">
+<img src="صور/جلسه استرخاء.png" alt="استرخاء">
+<p class="service-desc">جلسة استرخاء</p>
+<p class="service-desc">بيئة هادئة ومريحة مع إضاءة خافتة وموسيقى هادئة لتقليل التوتر. </p>
+<p class="service-desc">تعزيز الشعور بالأمان للكلب، خاصة للكلاب التي قد تكون قلقة أو متوترة. </p>
+
+</div>
+
+</section>
+
+<footer>
+    <p>تابعنا على:</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank"><img src="صور/فيس.png" alt="Facebook"></a>
+      <a href="https://wa.me/رقمك" target="_blank"><img src="صور/واتس.png" alt="WhatsApp"></a>
+      <a href="https://t.me/اسم_القناة" target="_blank"><img src="صور/تلقرامم.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com" target="_blank"><img src="صور/انستا.png" alt="Instagram"></a>
+    </div>
+</footer>
+
+<!-- كود التحكم بالنصوص -->
+<script>
+let fontSize = 16; // حجم افتراضي للدفات
+let speech;
+
+function increaseText(){
+  fontSize += 2;
+  document.querySelectorAll('.service-desc').forEach(el=>{
+    el.style.fontSize = fontSize + "px";
+  });
+}
+
+function decreaseText(){
+  fontSize -= 2;
+  document.querySelectorAll('.service-desc').forEach(el=>{
+    el.style.fontSize = fontSize + "px";
+  });
+}
+
+function readText(){
+  if ('speechSynthesis' in window) {
+    stopRead();
+    let text = "";
+    document.querySelectorAll('.service-desc').forEach(el=>{
+      text += el.textContent + ". ";
+    });
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'ar-SA';
+    window.speechSynthesis.speak(speech);
+  } else {
+    alert("متصفحك لا يدعم قراءة النصوص");
+  }
+}
+
+function stopRead(){
+  if (speech) window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>

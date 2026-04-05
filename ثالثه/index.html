@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحه اولى - Loving Homes</title>
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+<div id="welcomePopup" class="welcome-popup">
+  🐾 أهلاً وسهلاً بكم في Loving Homes 💙
+</div>
+
+<div class="wrapper">
+
+<header>
+    <a href="index.html">
+      <img src="صور/logo.jpg" alt="Loving Homes Logo" class="logo">
+    </a>
+    <h1>Loving Homes</h1>
+  </header>
+
+
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="rooms.html">الغرف</a></li>
+      <li><a href="grooming.html">صالة الحلاقة</a></li>
+      <li><a href="vet.html">الخدمات البيطرية</a></li>
+      <li><a href="activities.html">المراعي والأنشطة</a></li>
+      <li><a href="advanced.html">الخدمات المتقدمة</a></li>
+      <li><a href="custom.html">الحزم المخصصة</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+  </nav>
+  
+  <div class="accessibility">
+    <button onclick="readText()">🔊 قراءة</button>
+    <button onclick="increaseText()">A+</button>
+    <button onclick="decreaseText()">A-</button>
+    <button onclick="toggleSound()" id="soundBtn">🔇 صوت</button>
+  </div>
+
+
+  <main id="mainContent">
+
+    <section class="intro">
+      <h2>مرحبا بكم في Loving Homes</h2>
+      <h3>
+        فندق فخم للكلاب يوفر الرعاية الفائقة والخدمات الممتازة لأصدقائكم الأليفة.
+        اكتشفوا غرفنا المريحة، مرافقنا الحديثة، والخدمات المتنوعة.
+      </h3>
+    </section>
+
+   <section class="promo-video">
+      <h2>شاهد جولة داخل الفندق</h2>
+      <div class="video-container">
+        <video controls preload="metadata" poster="welcome-poster.jpg">
+          <source src="فيديو/welcome-video.mp4" type="video/mp4">
+          متصفحك لا يدعم تشغيل الفيديو
+        </video>
+      </div>
+    </section>
+
+    <section class="services">
+      <h2>أهم الخدمات والمرافق</h2><br><br>
+
+      <div class="service-cards">
+
+        <div class="card">
+          <img src="صور/غرفه مريحه.jpg"الغرف">
+          <h3>الغرف المجهزة</h3>
+          <p>تدفئة وتبريد تحت الأرضية، تلفزيون، حظيرة ألعاب داخلية.</p>
+        </div>
+
+        <div class="card">
+          <img src="صور/حلاقه.jpg" alt="صالة الحلاقة">
+          <h3>صالة الحلاقة والمنتجع</h3>
+          <p>خدمات حلاقة وتنظيف وعناية كاملة لأصدقائكم الأليفة.</p>
+        </div>
+
+        <div class="card">
+          <img src="صور/card.jpg" alt="الخدمات البيطرية">
+          <h3>الخدمات البيطرية 24/7</h3>
+          <p>تطعيمات، فحص دوري، تنظيف الأسنان، العناية الطبية المتخصصة.</p>
+        </div>
+
+        <div class="card">
+          <img src="صور/مراعي.jpg" alt="المراعي والأنشطة">
+          <h3>المراعي والأنشطة</h3>
+          <p>مراعي آمنة، تمشية في الغابات، مسارات رشاقة ومساحة عشب خاصة.</p>
+        </div>
+
+        <div class="card">
+          <img src="صور/حظيره لعب داخليه.jpg" alt="حظيرة ألعاب داخلية">
+          <h3>حظيرة ألعاب داخلية</h3>
+          <p>
+            مساحة لعب داخلية آمنة مزودة بدفايات للحفاظ على الدفء،
+            مع ألعاب ممتعة وأنشطة ترفيهية تناسب جميع الكلاب.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>تابعنا على:</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank"><img src="صور/فيس.png" alt="Facebook"></a>
+      <a href="https://wa.me/رقمك" target="_blank"><img src="صور/واتس.png" alt="WhatsApp"></a>
+      <a href="https://t.me/اسم_القناة" target="_blank"><img src="صور/تلقرامم.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com" target="_blank"><img src="صور/انستا.png" alt="Instagram"></a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // 🐾 رسالة ترحيبية
+  window.onload = function(){
+    let popup = document.getElementById("welcomePopup");
+
+    setTimeout(() => { popup.classList.add("show"); }, 500);
+    setTimeout(() => { popup.classList.remove("show"); }, 4000);
+  }
+
+  // 🔠 تكبير وتصغير النص
+  const mainContent = document.getElementById("mainContent");
+  function increaseText(){ mainContent.style.fontSize = "18px"; }
+  function decreaseText(){ mainContent.style.fontSize = "14px"; }
+
+  // 🔊 قراءة النص
+  let speech = new SpeechSynthesisUtterance();
+  let speaking = false;
+  function readText(){
+    if(!speaking){
+      speech.text = mainContent.innerText;
+      speech.lang = 'ar';
+      speechSynthesis.speak(speech);
+      speaking = true;
+    }
+  }
+
+  // 🔇 إيقاف الصوت
+  function toggleSound(){
+    if(speaking){
+      speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById("soundBtn").innerText = "🔊 صوت";
+    }else{
+      document.getElementById("soundBtn").innerText = "🔇 صوت";
+    }
+  }
+</script>
+
+</body>
+</html>

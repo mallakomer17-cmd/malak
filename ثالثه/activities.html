@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المراعي والأنشطة</title>
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+<header>
+  <a href="index.html">
+    <img src=
+    "صور/logo.jpg" alt="Loving Homes Logo" class="logo">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+
+<!-- أزرار الوصول -->
+<div class="accessibility">
+  <button onclick="readText()">🔊 قراءة</button>
+  <button onclick="stopText()">⏹️ إيقاف النص</button>
+  <button onclick="increaseText()">A+</button>
+  <button onclick="decreaseText()">A-</button>
+</div>
+
+<!-- شريط التنقل -->
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="rooms.html">الغرف</a></li>
+      <li><a href="grooming.html">صالة الحلاقة</a></li>
+      <li><a href="vet.html">الخدمات البيطرية</a></li>
+      <li><a href="activities.html">المراعي والأنشطة</a></li>
+      <li><a href="advanced.html">الخدمات المتقدمة</a></li>
+      <li><a href="custom.html">الحزم المخصصة</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+<header>
+<h1>المراعي والأنشطة</h1>
+</header>
+
+<section class="activities">
+
+<div class="activity">
+<img src="صور/مراعي  خارجيه امنه.jpg">
+<h3>مراعي خارجية آمنة</h3>
+<h3>أرضية مريحة وآمنة لتقليل مخاطر الإصابات أثناء اللعب.</h3>
+<h3>ألعاب وأنشطة خارجية لتنمية النشاط البدني والذهني للكلب.</h3>
+
+</div>
+
+<div class="activity">
+<img src="صور/تمشيه في غابات.jpg">
+<h3>تمشية في الغابات</h3>
+<h3>أرضية مريحة وآمنة لتقليل مخاطر الإصابات أثناء اللعب.</h3>
+<h3>سياج آمن ومحكم يمنع الهروب ويضمن حماية الكلاب في جميع الأوقات.</h3>
+</div>
+
+<div class="activity">
+<img src="صور/مساحه عشب خاصه.jpg">
+<h3>مساحة عشب خاصة </h3>
+<h3>منطقة مخصصة لكل كلب لضمان الخصوصية وتقليل التوتر أو الصراع بين الحيوانات.</h3>
+<h3>مراقبة دورية من الموظفين لضمان سلامة الكلب أثناء استخدام المساحة.</h3>
+</div>
+
+<div class="activity">
+<img src="صور/مسار رشاقه.jpg">
+<h3>مسار الرشاقة</h3>
+<h3>إشراف من موظفين مدربين لضمان سلامة الكلب أثناء أداء التمارين.</h3>
+<h3>مساحة آمنة وواسعة تسمح للكلاب بالحركة بحرية دون أي خطر.</h3>
+</div>
+
+     <div class="card">
+          <img src="صور/حظيره لعب داخليه.jpg" alt="حظيرة ألعاب داخلية">
+          <h3>حظيرة ألعاب داخلية</h3>
+          <p>
+            مساحة لعب داخلية آمنة مزودة بدفايات للحفاظ على الدفء،
+            مع ألعاب ممتعة وأنشطة ترفيهية تناسب جميع الكلاب.
+          </p>
+        </div>
+
+
+</section>
+
+<footer>
+  <p>تابعنا على:</p>
+  <div class="social">
+    <a href="https://www.facebook.com/YourPage" target="_blank">
+      <img src="صور/فيس.png"Facebook">
+    </a>
+    <a href="https://wa.me/YourNumber" target="_blank">
+      <img src="صور/واتس.png" alt="WhatsApp">
+    </a>
+    <a href="https://t.me/YourUsername" target="_blank">
+      <img src="صور/تلقرامم.png" alt="Telegram">
+    </a>
+    <a href="https://www.instagram.com/YourUsername" target="_blank">
+      <img src="صور/انستا.png"Instagram">
+    </a>
+  </div>
+</footer>
+
+<script>
+let size = 100; // حجم النص بالنسبة المئوية
+let speech;
+
+// تكبير النص
+function increaseText(){
+  size += 10;
+  document.body.style.fontSize = size + "%";
+}
+
+// تصغير النص
+function decreaseText(){
+  size -= 10;
+  document.body.style.fontSize = size + "%";
+}
+
+// قراءة النص
+function readText(){
+  stopText(); // توقف أي قراءة سابقة
+  speech = new SpeechSynthesisUtterance(document.body.innerText);
+  speech.lang="ar-SA";
+  window.speechSynthesis.speak(speech);
+}
+
+// إيقاف قراءة النص
+function stopText(){
+  if(speech){
+    window.speechSynthesis.cancel();
+  }
+}
+
+// تبديل اللغة
+let arabic = true;
+function toggleLanguage(){
+  let title = document.querySelector("header h1");
+  let h3 = document.querySelectorAll(".activity h3");
+
+  if(arabic){
+    title.innerText = "Activities and Parks";
+    h3[0].innerText = "Safe Outdoor Parks";
+    h3[1].innerText = "Forest Walking";
+    h3[2].innerText = "Private Grass Area";
+    h3[3].innerText = "Agility Track";
+    arabic = false;
+  } else {
+    location.reload(); // إعادة تحميل الصفحة للغة العربية
+  }
+}
+</script>
+
+</body>
+</html>

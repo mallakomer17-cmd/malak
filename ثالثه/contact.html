@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اتصل بنا Loving Homes</title>
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body class="services-page">
+
+<div class="wrapper">
+
+<header>
+<a href="index.html">
+<img src="صور/logo.jpg"alt="Loving Homes Logo" class="logo">
+</a>
+<h1>Loving Homes</h1>
+</header>
+
+
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="rooms.html">الغرف</a></li>
+      <li><a href="grooming.html">صالة الحلاقة</a></li>
+      <li><a href="vet.html">الخدمات البيطرية</a></li>
+      <li><a href="activities.html">المراعي والأنشطة</a></li>
+      <li><a href="advanced.html">الخدمات المتقدمة</a></li>
+      <li><a href="custom.html">الحزم المخصصة</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+<div class="accessibility">
+<button onclick="readText()">🔊 قراءة</button>
+<button onclick="increaseText()">A+</button>
+<button onclick="decreaseText()">A-</button>
+<button onclick="toggleLanguage()">EN/ع</button>
+</div>
+<!-- المحتوى -->
+<main class="contact-section">
+  <h2>تواصل معنا</h2>
+
+  <form class="contact-form" id="contactForm">
+    <div class="input-group">
+      <label>الاسم</label>
+      <input type="text" required>
+    </div>
+
+    <div class="input-group">
+      <label>البريد الالكتروني</label>
+      <input type="email" required>
+    </div>
+
+    <div class="input-group">
+      <label>رقم الهاتف</label>
+      <input type="tel" required>
+    </div>
+
+    <div class="input-group">
+      <label>رسالتك</label>
+      <textarea required></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn">ارسال</button>
+  </form>
+
+  <div id="successMsg" class="success-message">
+    تم الارسال بنجاح ✅
+  </div>
+</main>
+
+<footer>
+    <p>تابعنا على:</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank"><img src="صور/فيس.png" alt="Facebook"></a>
+      <a href="https://wa.me/رقمك" target="_blank"><img src="صور/واتس.png" alt="WhatsApp"></a>
+      <a href="https://t.me/اسم_القناة" target="_blank"><img src="صور/تلقرامم.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com" target="_blank"><img src="صور/انستا.png" alt="Instagram"></a>
+    </div>
+  </footer>
+</div>
+
+<script>
+document.getElementById("contactForm").onsubmit=function(e){
+e.preventDefault();
+document.getElementById("successMsg").style.display="block";
+this.reset();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>غرف الفندق - Loving Homes</title>
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- الهيدر -->
+  <header>
+    <a href="index.html">
+      <img src="صور/logo.jpg" alt="Loving Homes Logo" class="logo">
+    </a>
+    <h1>Loving Homes</h1>
+  </header>
+
+  <!-- شريط التنقل -->
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="rooms.html">الغرف</a></li>
+      <li><a href="grooming.html">صالة الحلاقة</a></li>
+      <li><a href="vet.html">الخدمات البيطرية</a></li>
+      <li><a href="activities.html">المراعي</a></li>
+      <li><a href="advanced.html">الخدمات المتقدمة</a></li>
+      <li><a href="custom.html">الحزم المخصصة</a></li>
+      <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+  <!-- أزرار الوصول -->
+  <div class="accessibility">
+    <button onclick="readText()">🔊 قراءة</button>
+    <button onclick="stopRead()">⏹ إيقاف</button>
+    <button onclick="increaseText()">A+</button>
+    <button onclick="decreaseText()">A-</button>
+  </div>
+
+  <!-- المحتوى -->
+  <main>
+    <h2 class="rooms-title">غرف الفندق</h2>
+
+    <section class="rooms">
+      <div class="room">
+        <img src="صور/غرفه ملكيه.jpg" alt="الغرفة الملكية">
+        <h3>الغرفة الملكية</h3>
+        <p class="room-desc">تدفئة وتبريد تحت الأرضية + تلفزيون + حظيرة لعب</p>
+                <p class="room-desc">خدمة العناية الشخصية مثل تنظيف الفراء، وتمشيط الشعر، ومتابعة النظام الغذائي الخاص بالكلب.</p>
+
+      </div>
+
+      <div class="room">
+        <img src="صور/غرفه مريحه.jpg" alt="الغرفة المريحة">
+        <h3>الغرفة المريحة</h3>
+        <p class="room-desc">غرفة واسعة مع ألعاب للكلاب</p>
+           <p class="room-desc">إطعام مناسب وفق النظام الغذائي المعتاد للكلب.</p>
+              <p class="room-desc">متابعة من الموظفين للتأكد من راحة وسلامة الكلب بشكل دوري.</p>
+      </div>
+
+      <div class="room">
+        <img src="صور/غرفه العب.jpg" alt="غرفة اللعب">
+        <h3>غرفة اللعب</h3>
+        <p class="room-desc">مناسبة للكلاب النشيطة</p>
+                <p class="room-desc">مساحة واسعة ومفتوحة تسمح للكلاب بالجري والقفز بحرية.</p>
+        <p class="room-desc"> ألعاب تفاعلية مثل الحبال، الكرات، والألغاز التي تنمي الذكاء. </p>
+      </div>
+
+      <div class="room">
+        <img src="صور/غرفه فاخره.jpg" alt="الغرفة الفاخرة">
+        <h3>الغرفة الفاخرة</h3>
+        <p class="room-desc">أعلى مستوى من الراحة</p>
+                <p class="room-desc">سرير فخم ووسائد ناعمة لدعم جسم الكلب وضمان نوم مريح. </p>
+        <p class="room-desc"> إطعام فاخر مع إمكانية تلبية طلبات خاصة حسب احتياجات الكلب. </p>
+
+      </div>
+      
+      <div class="room">
+        <img src="صور/غرفه  عائليه.jpg" alt="الغرفة العائلية">
+        <h3>الغرفة العائلية</h3>
+        <p class="room-desc">مناسبة لأكثر من كلب</p>
+                <p class="room-desc">مساحة كبيرة تسمح للكلاب بالتحرك واللعب معًا بحرية.</p>
+        <p class="room-desc">إطعام منظم لكل كلب حسب حجمه واحتياجاته الغذائية.</p>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>تابعنا على:</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank"><img src="صور/فيس.png" alt="Facebook"></a>
+      <a href="https://wa.me/رقمك" target="_blank"><img src="صور/واتس.png" alt="WhatsApp"></a>
+      <a href="https://t.me/اسم_القناة" target="_blank"><img src="صور/تلقرامم.png" alt="Telegram"></a>
+      <a href="https://www.instagram.com" target="_blank"><img src="صور/انستا.png" alt="Instagram"></a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- 🔥 كود التحكم بالنصوص -->
+<script>
+let fontSize = 16; // حجم افتراضي للدفات
+let speech;
+
+function increaseText(){
+  fontSize += 2;
+  document.querySelectorAll('.room-desc').forEach(el=>{
+    el.style.fontSize = fontSize + "px";
+  });
+}
+
+function decreaseText(){
+  fontSize -= 2;
+  document.querySelectorAll('.room-desc').forEach(el=>{
+    el.style.fontSize = fontSize + "px";
+  });
+}
+
+function readText(){
+  if ('speechSynthesis' in window) {
+    stopRead();
+    let text = "";
+    document.querySelectorAll('.room-desc').forEach(el=>{
+      text += el.textContent + ". ";
+    });
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'ar-SA';
+    window.speechSynthesis.speak(speech);
+  } else {
+    alert("متصفحك لا يدعم قراءة النصوص");
+  }
+}
+
+function stopRead(){
+  if (speech) window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>
